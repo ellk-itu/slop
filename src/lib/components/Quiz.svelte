@@ -81,23 +81,23 @@
 </script>
 
 {#if isSubmitting && ($learningStore.thinking || $learningStore.responseText)}
-    <div class="min-h-screen bg-gradient-to-b from-base-200 to-base-100 p-4">
+    <div class="min-h-screen bg-base-200 p-6">
         <div class="max-w-4xl mx-auto">
             <ThinkingDisplay />
         </div>
     </div>
 {:else if $learningStore.quiz}
-    <div class="min-h-screen bg-gradient-to-b from-base-200 to-base-100 p-4">
+    <div class="min-h-screen bg-base-100 p-6 lg:p-8">
         <div class="max-w-4xl mx-auto">
             <!-- Header -->
-            <div class="mb-8 flex items-center justify-between">
+            <div class="mb-10 flex items-center justify-between gap-4">
                 <button
-                    class="btn btn-ghost btn-lg gap-2 text-lg"
+                    class="btn btn-ghost gap-3 text-sm h-11 px-4 rounded-lg"
                     onclick={handleGoBack}
                     disabled={$learningStore.loading}
                 >
                     <svg
-                        class="w-6 h-6"
+                        class="w-5 h-5"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -111,60 +111,64 @@
                     </svg>
                     Back
                 </button>
-                <div class="badge badge-lg badge-secondary">
+                <div class="badge badge-lg badge-warning rounded-full px-5 py-3 text-sm">
                     {$learningStore.topic}
                 </div>
             </div>
 
             <!-- Quiz Header Card -->
             <div
-                class="card bg-gradient-to-r from-orange-50 to-yellow-50 shadow-lg border border-orange-200 mb-8"
+                class="card bg-base-100 shadow-lg rounded-2xl border border-base-300 mb-10"
             >
-                <div class="card-body">
-                    <div class="flex items-center gap-3 mb-2">
-                        <svg
-                            class="w-8 h-8 text-orange-600"
-                            fill="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                d="M9 3a1 1 0 11-2 0 1 1 0 012 0zm0 4a1 1 0 11-2 0 1 1 0 012 0zm0 4a1 1 0 11-2 0 1 1 0 012 0zm0 4a1 1 0 11-2 0 1 1 0 012 0zm8-12a1 1 0 11-2 0 1 1 0 012 0zm0 4a1 1 0 11-2 0 1 1 0 012 0zm0 4a1 1 0 11-2 0 1 1 0 012 0zm0 4a1 1 0 11-2 0 1 1 0 012 0z"
-                            />
-                        </svg>
+                <div class="card-body p-8">
+                    <div class="flex items-center gap-5 mb-6">
+                        <div class="p-3 rounded-xl bg-warning/20">
+                            <svg
+                                class="w-8 h-8 text-warning"
+                                fill="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    d="M9 3a1 1 0 11-2 0 1 1 0 012 0zm0 4a1 1 0 11-2 0 1 1 0 012 0zm0 4a1 1 0 11-2 0 1 1 0 012 0zm0 4a1 1 0 11-2 0 1 1 0 012 0zm8-12a1 1 0 11-2 0 1 1 0 012 0zm0 4a1 1 0 11-2 0 1 1 0 012 0zm0 4a1 1 0 11-2 0 1 1 0 012 0zm0 4a1 1 0 11-2 0 1 1 0 012 0z"
+                                />
+                            </svg>
+                        </div>
                         <div>
-                            <h1 class="card-title text-2xl text-orange-900">
+                            <h1 class="text-3xl font-bold text-base-content">
                                 Quiz
                             </h1>
-                            <p class="text-sm text-orange-700 font-semibold">
-                                {$learningStore.quiz.length} questions • Answer all
-                                to continue
+                            <p class="text-sm text-base-content/70 font-medium mt-1">
+                                {$learningStore.quiz.length} questions • Answer all to continue
                             </p>
                         </div>
                     </div>
                     <!-- Progress -->
-                    <progress
-                        class="progress progress-warning w-full mt-4"
-                        value={$learningStore.answers.filter((a) => a !== null)
-                            .length}
-                        max={$learningStore.quiz.length}
-                    ></progress>
+                    <div class="mt-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-semibold text-base-content/70">Progress</span>
+                            <span class="text-xs font-semibold text-base-content/70">{$learningStore.answers.filter((a) => a !== null).length} / {$learningStore.quiz.length}</span>
+                        </div>
+                        <div class="w-full h-3 bg-base-300 rounded-full overflow-hidden">
+                            <div class="h-full bg-warning transition-all duration-300 rounded-full" style="width: {($learningStore.answers.filter((a) => a !== null).length / $learningStore.quiz.length) * 100}%"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             <!-- Questions -->
-            <div class="space-y-6 mb-8">
+            <div class="space-y-8 mb-10">
                 {#each $learningStore.quiz as question, questionIndex}
                     <div
-                        class="card bg-white shadow-md border border-blue-100 hover:shadow-lg transition-shadow"
+                        class="card bg-base-100 shadow-md rounded-2xl border border-base-300 hover:shadow-lg transition-all duration-200"
                     >
-                        <div class="card-body">
-                            <div class="flex items-start gap-4 mb-4">
+                        <div class="card-body p-8">
+                            <div class="flex items-start gap-5 mb-7">
                                 <div
-                                    class="badge badge-primary badge-lg font-bold"
+                                    class="flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-primary-content font-bold text-sm"
                                 >
                                     {questionIndex + 1}
                                 </div>
-                                <h2 class="card-title text-xl flex-1">
+                                <h2 class="text-lg font-semibold text-base-content flex-1 leading-relaxed">
                                     {question.question}
                                 </h2>
                             </div>
@@ -178,41 +182,27 @@
                                             questionIndex
                                         ] === optionIndex}
                                     <label
-                                        class="label cursor-pointer border-2 rounded-lg p-3 transition-all min-h-14 justify-start gap-3"
-                                        class:border-success={status?.answered &&
-                                            isSelected &&
-                                            status?.isCorrect}
-                                        class:bg-green-50={status?.answered &&
-                                            isSelected &&
-                                            status?.isCorrect}
-                                        class:border-error={status?.answered &&
-                                            isSelected &&
-                                            !status?.isCorrect}
-                                        class:bg-red-50={status?.answered &&
-                                            isSelected &&
-                                            !status?.isCorrect}
+                                        class="flex items-start gap-5 p-5 border-2 rounded-xl cursor-pointer transition-all duration-200"
+                                        class:border-primary={isSelected}
                                         class:border-base-300={!isSelected}
-                                        class:bg-base-100={!isSelected}
-                                        class:hover:border-primary={!status?.answered}
-                                        class:hover:bg-blue-50={!status?.answered}
+                                        class:hover:border-primary={!isSelected}
+                                        style={isSelected ? 'background-color: rgb(var(--p) / 0.05);' : ''}
                                     >
-                                        <div class="flex-1">
-                                            <span class="label-text text-base"
-                                                >{option}</span
-                                            >
-                                            <input
-                                                type="radio"
-                                                name="question-{questionIndex}"
-                                                class="radio"
-                                                checked={isSelected}
-                                                onchange={() =>
-                                                    setAnswer(
-                                                        questionIndex,
-                                                        optionIndex,
-                                                    )}
-                                                disabled={isSubmitting}
-                                            />
-                                        </div>
+                                        <input
+                                            type="radio"
+                                            name="question-{questionIndex}"
+                                            class="radio mt-1 flex-shrink-0"
+                                            checked={isSelected}
+                                            onchange={() =>
+                                                setAnswer(
+                                                    questionIndex,
+                                                    optionIndex,
+                                                )}
+                                            disabled={isSubmitting}
+                                        />
+                                        <span class="text-base text-base-content/80 leading-relaxed flex-1">
+                                            {option}
+                                        </span>
                                     </label>
                                 {/each}
                             </div>
@@ -223,24 +213,24 @@
 
             <!-- Submit Section -->
             <div
-                class="card bg-gradient-to-r from-green-50 to-emerald-50 shadow-lg border border-green-200"
+                class="card bg-base-100 shadow-lg rounded-2xl border border-base-300"
             >
-                <div class="card-body">
+                <div class="card-body p-8">
                     <div
-                        class="flex flex-col sm:flex-row items-center justify-between gap-4"
+                        class="flex flex-col sm:flex-row items-center justify-between gap-5"
                     >
-                        <div class="text-sm font-semibold text-green-700">
+                        <div class="text-base font-semibold text-base-content">
                             {$learningStore.answers.filter((a) => a !== null)
                                 .length} / {$learningStore.quiz.length} answered
                         </div>
                         <button
-                            class="btn btn-success btn-lg gap-2 shadow-lg hover:shadow-xl"
+                            class="btn btn-success h-13 px-10 font-semibold gap-3 rounded-xl shadow-lg hover:shadow-xl"
                             onclick={handleSubmit}
                             disabled={isSubmitting ||
                                 $learningStore.answers.some((a) => a === null)}
                         >
                             {#if isSubmitting}
-                                <span class="loading loading-spinner loading-sm"
+                                <span class="loading loading-spinner loading-xs"
                                 ></span>
                                 <span>Evaluating...</span>
                             {:else}
@@ -265,19 +255,9 @@
             </div>
 
             {#if $learningStore.error}
-                <div class="alert alert-error mt-6 shadow-lg">
-                    <svg
-                        class="w-6 h-6 flex-shrink-0"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M12 9v2m0 4v2m0 0v.01M12 2.25a9.75 9.75 0 100 19.5A9.75 9.75 0 0012 2.25z"
-                        />
+                <div class="alert alert-error mt-8 rounded-2xl shadow-md">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4v2m0 0v.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                     <span>{$learningStore.error}</span>
                 </div>
